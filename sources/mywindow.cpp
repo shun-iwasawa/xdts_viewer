@@ -1251,7 +1251,11 @@ void MyWindow::onBacksideImgPathChanged() {
 }
 
 void MyWindow::onAbout() {
-  static AboutDialog aboutDialog(this);
+  // Must not be static: MyWindow, as the parent, deletes its children on
+  // destruction, which crashes for an object not allocated on the heap.
+  // staticにしないこと。親のMyWindowは破棄時に子をdeleteするため、ヒープに
+  // 確保していないオブジェクトだとクラッシュする。
+  AboutDialog aboutDialog(this);
   aboutDialog.exec();
 }
 

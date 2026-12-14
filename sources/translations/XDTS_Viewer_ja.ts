@@ -411,6 +411,11 @@ Please turn off the &quot;Mix-up Columns&quot; checkbox in the Settings in order
         <translation>CSPとのリンクを解除</translation>
     </message>
     <message>
+        <location filename="../mywindow.cpp" line="362"/>
+        <source>Open Resource Folder</source>
+        <translation>リソースフォルダを開く</translation>
+    </message>
+    <message>
         <location filename="../mywindow.cpp" line="369"/>
         <source>Cut</source>
         <translation>切り取り</translation>

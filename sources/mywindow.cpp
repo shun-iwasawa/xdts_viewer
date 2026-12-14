@@ -354,6 +354,17 @@ MyWindow::MyWindow()
   m_unlinkCspAct    = menu->addAction(tr("Unlink from CSP"));
   m_unlinkCspAct->setVisible(
       false);  // shown only while this window is CSP-linked
+#ifdef __MACOS__
+  // ~/Library is hidden in Finder, so provide a way to open the folder of the
+  // customizable resources.
+  // ~/LibraryはFinderで非表示のため、カスタマイズできるリソースのフォルダを
+  // 開く手段を用意する。
+  QAction* openResourceAct = menu->addAction(tr("Open Resource Folder"));
+  connect(openResourceAct, &QAction::triggered, this, []() {
+    QDesktopServices::openUrl(
+        QUrl::fromLocalFile(PathUtils::getResourceDirPath()));
+  });
+#endif
   QToolButton* menuBtn =
       qobject_cast<QToolButton*>(toolBar->widgetForAction(menuAct));
   menuBtn->setMenu(menu);

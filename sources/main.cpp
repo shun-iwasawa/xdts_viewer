@@ -69,7 +69,15 @@ int main(int argc, char* argv[]) {
   setQt5DefaultFont(a);
 #endif
   a.setApplicationName("XDTS Viewer");
-  a.setApplicationVersion("1.3.0");
+  a.setApplicationVersion("1.4.0");
+
+#ifdef __MACOS__
+  // Must be done after setApplicationName(), which determines the user folder,
+  // and before the settings are read.
+  // ユーザー側フォルダの場所を決めるsetApplicationName()より後、設定を読み込む
+  // より前に実行する。
+  PathUtils::setupUserResources();
+#endif
 
   // Compress tablet events with application attributes instead of implementing
   // the delay-timer by ourselves

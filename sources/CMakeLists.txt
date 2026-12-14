@@ -1,8 +1,15 @@
 # Specify the minimum version of CMake 
 cmake_minimum_required(VERSION 3.22)
 
+# macOS: build for Apple Silicon only, for macOS 15 or later. These must be set
+# before project(). They have no effect on Windows.
+# macOS: Apple Silicon専用、macOS 15以降を対象にビルドする。project()より前に
+# 設定する必要がある。Windowsには影響しない。
+set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET 15.0 CACHE STRING "")
+
 # Specify the project name
-project(xdts_viewer VERSION 1.3.0)
+project(xdts_viewer VERSION 1.4.0)
 
 # Qt 6 requires C++17 / Qt 6はC++17が必要
 set(CMAKE_CXX_STANDARD 17)
@@ -99,15 +106,10 @@ elseif(BUILD_ENV_APPLE)
     set(QTDIR $ENV{QTDIR} CACHE PATH "Qt installation directory")
     add_definitions(
         -DMACOSX
-        -Di386
         -D__MACOS__
     )
 endif()
 set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${QTDIR};${QTDIR}/lib/cmake")
-
-if(BUILD_ENV_APPLE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET 15.0)
-endif()
 
 # Add Qt libraries. QtCore and QtGui libraries will be
 # added accordingly as the Widgets depends on them.
@@ -207,7 +209,7 @@ add_definitions(
 if(BUILD_ENV_APPLE)
 # info plists
     set_target_properties(${PROJECT_NAME} PROPERTIES MACOSX_BUNDLE_INFO_PLIST
-        ${CMAKE_SOURCE_DIR}/../macOS/BundleInfo.plist.in)
+        ${CMAKE_SOURCE_DIR}/../macos/BundleInfo.plist.in)
 
 # resources
     set_source_files_properties(${MACOSX_RESOURCE_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)

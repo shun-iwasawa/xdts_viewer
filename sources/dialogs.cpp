@@ -75,9 +75,15 @@ SettingsDialog::SettingsDialog(QWidget* parent)
   for (auto name : tmplMap.keys()) {
     m_templateCombo->addItem(name, tmplMap.value(name));
   }
+  // The macOS style cannot draw a push button as small as 20x20 and clips it, so
+  // keep its natural size there.
+  // macOSのスタイルは20x20の小さいプッシュボタンを描画できず欠けるため、macOS
+  // では本来のサイズを使う。
+#ifndef __MACOS__
   browseButton->setFixedSize(20, 20);
-  browseButton->setFocusPolicy(Qt::NoFocus);
   backsideBrowseButton->setFixedSize(20, 20);
+#endif
+  browseButton->setFocusPolicy(Qt::NoFocus);
   backsideBrowseButton->setFocusPolicy(Qt::NoFocus);
   m_exportAreaCombo->addItem(tr("ACTIONS"), Area_Actions);
   m_exportAreaCombo->addItem(tr("CELLS"), Area_Cells);
@@ -545,7 +551,9 @@ PreferencesDialog::PreferencesDialog(QWidget* parent) : QDialog(parent) {
   m_languageCombo->addItem(QString::fromUtf8("日本語"), "ja");
   m_languageCombo->addItem(QString::fromUtf8(u8"简体中文"), "zh_CN");
   m_lineColorButton->setFocusPolicy(Qt::NoFocus);
+#ifndef __MACOS__  // see SettingsDialog / SettingsDialogを参照
   stampBrowseButton->setFixedSize(20, 20);
+#endif
   stampBrowseButton->setFocusPolicy(Qt::NoFocus);
   m_lineColorDialog->setOption(QColorDialog::NoButtons, true);
   m_continuousLineCombo->addItem(tr("Always"), Line_Always);
